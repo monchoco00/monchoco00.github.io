@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モンチョコのおうち</title>
+<meta name="description" content="サモエドのモンチョコの公式（？）ホームページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&display=swap">
+<style>
+  :root {
+    --bg:#f4f8fc; --card:#ffffff; --fg:#2b3440; --muted:#6c7a89;
+    --accent:#e2876b; --accent-soft:#fbe7df; --sky:#cfe3f4; --line:#e3ebf3;
+  }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+         line-height:1.8; font-size:17px }
+  .wrap { max-width:46rem; margin:0 auto; padding:0 1.1rem }
+
+  /* ヘッダー：雪の背景 */
+  header { background:linear-gradient(180deg,var(--sky) 0%,var(--bg) 100%); position:relative; overflow:hidden; text-align:center; padding:3rem 0 1rem }
+  .snow { position:absolute; inset:0; pointer-events:none }
+  .snow i { position:absolute; top:-10px; width:8px; height:8px; border-radius:50%; background:#fff; opacity:.9;
+            animation:fall linear infinite }
+  @keyframes fall { to { transform:translateY(420px) translateX(20px) } }
+  @media (prefers-reduced-motion: reduce) { .snow i { animation:none; display:none } }
+  header svg.dog { width:min(260px,70vw); height:auto; position:relative }
+  h1 { font-weight:900; font-size:2.2rem; margin:.4rem 0 0; letter-spacing:.04em; position:relative }
+  .tagline { color:var(--muted); margin:.2rem 0 0; position:relative }
+
+  nav { display:flex; gap:.5rem; justify-content:center; flex-wrap:wrap; margin:1.6rem 0 .5rem }
+  nav a { text-decoration:none; color:var(--fg); background:var(--card); border:2px solid var(--line);
+          padding:.3rem .95rem; border-radius:999px; font-weight:700; font-size:.92rem }
+  nav a:hover { border-color:var(--accent); color:var(--accent) }
+
+  section { background:var(--card); border-radius:22px; padding:1.6rem 1.4rem; margin:1.4rem 0;
+            box-shadow:0 2px 0 var(--line) }
+  h2 { font-size:1.3rem; margin:0 0 1rem; display:flex; align-items:center; gap:.5rem }
+  h2::before { content:"🐾"; font-size:1rem }
+
+  /* プロフィール */
+  dl { display:grid; grid-template-columns:7.5em 1fr; gap:.45rem 1rem; margin:0 }
+  dt { color:var(--muted); font-weight:700 }
+  dd { margin:0 }
+
+  .tags { display:flex; flex-wrap:wrap; gap:.5rem; padding:0; margin:0; list-style:none }
+  .tags li { background:var(--accent-soft); color:#9a4a31; padding:.25rem .8rem; border-radius:999px; font-weight:700; font-size:.92rem }
+  .tags.no li { background:#eef2f6; color:var(--muted) }
+  h3 { font-size:1rem; margin:1.2rem 0 .5rem }
+
+  /* 一日 */
+  ol.day { list-style:none; padding:0; margin:0; border-left:3px dotted var(--sky); }
+  ol.day li { padding:.25rem 0 .55rem 1.1rem; position:relative }
+  ol.day li::before { content:""; position:absolute; left:-8px; top:.8rem; width:13px; height:13px; border-radius:50%; background:var(--accent) }
+  ol.day b { display:inline-block; min-width:4.2em; color:var(--accent) }
+
+  /* 写真 */
+  .photos { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:.8rem }
+  .photos figure { margin:0; aspect-ratio:1; border-radius:16px; overflow:hidden; background:#eef3f8;
+                   border:2px dashed #c9d6e3; display:flex; align-items:center; justify-content:center;
+                   color:var(--muted); font-size:.85rem; text-align:center; padding:.5rem }
+  .photos img { width:100%; height:100%; object-fit:cover; display:block }
+  .photos figure.has-img { border:none; padding:0 }
+
+  .note { color:var(--muted); font-size:.88rem }
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:2rem 0 3rem }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <div class="wrap">
+    <!-- もふもふのサモエド（イラスト） -->
+    <svg class="dog" viewBox="0 0 260 220" role="img" aria-label="白いサモエドのイラスト">
+      <g fill="#fff" stroke="#d5e0ea" stroke-width="3">
+        <!-- 体 -->
+        <ellipse cx="130" cy="170" rx="80" ry="42"/>
+        <!-- 首まわりのもふもふ -->
+        <circle cx="85" cy="140" r="30"/><circle cx="175" cy="140" r="30"/>
+        <circle cx="105" cy="155" r="28"/><circle cx="155" cy="155" r="28"/><circle cx="130" cy="160" r="28"/>
+        <!-- 耳 -->
+        <path d="M78 60 L70 18 L108 44 Z" stroke-linejoin="round"/>
+        <path d="M182 60 L190 18 L152 44 Z" stroke-linejoin="round"/>
+        <!-- 顔 -->
+        <ellipse cx="130" cy="88" rx="62" ry="54"/>
+      </g>
+      <!-- 耳の内側 -->
+      <path d="M80 52 L76 28 L98 44 Z" fill="#f6d5cb"/>
+      <path d="M180 52 L184 28 L162 44 Z" fill="#f6d5cb"/>
+      <!-- マズル -->
+      <ellipse cx="130" cy="108" rx="28" ry="20" fill="#fff" stroke="#e7edf3" stroke-width="2"/>
+      <!-- 目 -->
+      <ellipse cx="106" cy="84" rx="6.5" ry="7.5" fill="#2b3440"/>
+      <ellipse cx="154" cy="84" rx="6.5" ry="7.5" fill="#2b3440"/>
+      <circle cx="108" cy="81" r="2" fill="#fff"/><circle cx="156" cy="81" r="2" fill="#fff"/>
+      <!-- 鼻 -->
+      <ellipse cx="130" cy="100" rx="8" ry="6" fill="#2b3440"/>
+      <!-- サモエド・スマイル -->
+      <path d="M114 110 Q122 122 130 110 Q138 122 146 110" fill="none" stroke="#2b3440" stroke-width="3" stroke-linecap="round"/>
+      <path d="M124 116 Q130 132 136 116 Z" fill="#f08c7a"/>
+      <!-- ほっぺ -->
+      <ellipse cx="92" cy="102" rx="9" ry="5" fill="#f9cfc4" opacity=".8"/>
+      <ellipse cx="168" cy="102" rx="9" ry="5" fill="#f9cfc4" opacity=".8"/>
+    </svg>
+    <h1>モンチョコのおうち</h1>
+    <p class="tagline">日本生まれ、ボルドー暮らしのサモエド。真っ白なのに、名前はチョコ。</p>
+    <nav>
+      <a href="#profile">プロフィール</a>
+      <a href="#likes">すき・にがて</a>
+      <a href="#day">いちにち</a>
+      <a href="#photos">しゃしん</a>
+      <a href="#samoyed">サモエドって？</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="profile">
+    <h2>プロフィール</h2>
+    <dl>
+      <dt>なまえ</dt><dd>モンチョコ</dd>
+      <dt>犬種</dt><dd>サモエド</dd>
+      <dt>うまれ</dt><dd>日本の夏（暑さが苦手なのはそのせい、と本人は言っている）</dd>
+      <dt>すんでいる所</dt><dd>フランス・ボルドー。前はストラスブールにいた</dd>
+      <dt>ことば</dt><dd>日本語、フランス語（B2。C1を目指して勉強中）、英語すこし</dd>
+      <dt>しゅみ</dt><dd>街を歩いて「なぜこの街はここにあるのか」を地形から考えること</dd>
+      <dt>性格</dt><dd>ちょっと保守的。でも新しいおやつには目がない</dd>
+      <dt>ゆめ</dt><dd>話のおもしろい先生になること</dd>
+    </dl>
+  </section>
+
+  <section id="likes">
+    <h2>すき・にがて</h2>
+    <h3>すきなもの</h3>
+    <ul class="tags">
+      <li>雪（アルザスの冬は最高だった）</li><li>川ぞいのさんぽ</li><li>坂道と崖（地形が見えるから）</li><li>だし</li><li>カスレ</li><li>パン屋のにおい</li><li>司馬遼太郎</li><li>革靴（かじるならJ.M.ウェストン）</li>
+    </ul>
+    <h3>にがてなもの</h3>
+    <ul class="tags no">
+      <li>夏</li><li>シャンプー</li><li>役所の書類</li><li>名詞の性の一致</li><li>動詞の活用</li><li>掃除機</li>
+    </ul>
+  </section>
+
+  <section id="day">
+    <h2>モンチョコのいちにち</h2>
+    <ol class="day">
+      <li><b>8:30</b> 起きる。まずは伸び。</li>
+      <li><b>9:00</b> 朝ごはん。食べながらフランスのラジオでニュースを聞く。</li>
+      <li><b>10:45</b> 語学学校でフランス語の授業。「Ouaf」の発音だけはもうネイティブ級。</li>
+      <li><b>12:30</b> お昼はパスタ（犬用）。</li>
+      <li><b>15:00</b> 大学院の課題。アフリカの資源について調べる。途中でキーボードの上で寝る。</li>
+      <li><b>17:30</b> 夕方さんぽ。ガロンヌ川の流れと古い城壁の跡をチェック。</li>
+      <li><b>19:00</b> 晩ごはん。だしは自分でとる派。</li>
+      <li><b>21:00</b> ブラッシング。毛でもう1匹つくれそう。</li>
+      <li><b>23:00</b> 今日のことを日記に書いて、おやすみ。</li>
+    </ol>
+  </section>
+
+  <section id="photos">
+    <h2>しゃしん</h2>
+    <div class="photos">
+      <figure><img src="photo1.jpg" alt="モンチョコの写真1"></figure>
+      <figure><img src="photo2.jpg" alt="モンチョコの写真2"></figure>
+      <figure><img src="photo3.jpg" alt="モンチョコの写真3"></figure>
+      <figure><img src="photo4.jpg" alt="モンチョコの写真4"></figure>
+    </div>
+    <p class="note">写真は photo1.jpg〜photo4.jpg を同じ場所に置くと表示されます。</p>
+  </section>
+
+  <section id="samoyed">
+    <h2>サモエドってこんな犬</h2>
+    <ul>
+      <li>シベリアが故郷。そりを引いたりトナカイの番をしたりしていた働き者の犬種です。</li>
+      <li>口角がきゅっと上がった顔は「サモエド・スマイル」と呼ばれます。</li>
+      <li>毛は二重構造（ダブルコート）。寒さに強いぶん、暑さは苦手。換毛期の抜け毛は伝説級。</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>© モンチョコのおうち</footer>
+
+<script>
+  // 写真がまだ無い枠は「ここに写真」と表示する
+  document.querySelectorAll('.photos img').forEach(function (img) {
+    var fig = img.parentElement;
+    img.addEventListener('load', function () { fig.classList.add('has-img'); });
+    img.addEventListener('error', function () { fig.textContent = '📷 ここに写真'; });
+    if (img.complete && img.naturalWidth) fig.classList.add('has-img');
+  });
+  // 雪を降らせる
+  var s = document.getElementById('snow');
+  for (var i = 0; i < 28; i++) {
+    var f = document.createElement('i');
+    f.style.left = Math.random() * 100 + '%';
+    f.style.animationDuration = 6 + Math.random() * 8 + 's';
+    f.style.animationDelay = -Math.random() * 12 + 's';
+    var size = 4 + Math.random() * 6;
+    f.style.width = f.style.height = size + 'px';
+    s.appendChild(f);
+  }
+</script>
+</body>
+</html>
